@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // TEMPORARY: Wide open for testing - allows anyone to read/write
+    // ⚠️ WARNING: Remove this before production!
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
